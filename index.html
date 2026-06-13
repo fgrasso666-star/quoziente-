@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#7F77DD">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quoziente">
+<meta name="description" content="Allenamento cognitivo quotidiano: riflessi, memoria, logica, bias. Sfida te stesso ogni giorno.">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%237F77DD'/%3E%3Ctext x='256' y='340' font-size='300' text-anchor='middle' fill='white' font-family='system-ui'%3EQ%3C/text%3E%3C/svg%3E">
+<title>Quoziente — check cognitivo quotidiano</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<script>
+(function(){
+  var manifest={name:'Quoziente',short_name:'Quoziente',description:'Allenamento cognitivo quotidiano',start_url:'.',display:'standalone',background_color:'#faf9f5',theme_color:'#7F77DD',orientation:'portrait',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%237F77DD'/%3E%3Ctext x='256' y='340' font-size='300' text-anchor='middle' fill='white' font-family='system-ui'%3EQ%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+  var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  var link=document.createElement('link');
+  link.rel='manifest';link.href=URL.createObjectURL(blob);
+  document.currentScript.before(link);
+  if('serviceWorker' in navigator){
+    var sw="self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});";
+    var swBlob=new Blob([sw],{type:'application/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob));
+  }
+})();
+</script>
+<style>
+:root{
+ --color-background-primary:#ffffff;--color-background-secondary:#f5f4ef;--color-background-tertiary:#faf9f5;
+ --color-background-info:#E6F1FB;--color-text-info:#185FA5;
+ --color-background-danger:#FCEBEB;--color-text-danger:#A32D2D;
+ --color-background-success:#EAF3DE;--color-text-success:#3B6D11;
+ --color-background-warning:#FAEEDA;--color-text-warning:#854F0B;
+ --color-text-primary:#1a1a18;--color-text-secondary:#5F5E5A;
+ --color-border-tertiary:rgba(0,0,0,.15);--color-border-secondary:rgba(0,0,0,.3);
+ --border-radius-md:8px;--border-radius-lg:12px;
+}
+@media (prefers-color-scheme: dark){
+ :root{
+  --color-background-primary:#262624;--color-background-secondary:#1f1f1d;--color-background-tertiary:#141413;
+  --color-background-info:#0C447C;--color-text-info:#B5D4F4;
+  --color-background-danger:#501313;--color-text-danger:#F7C1C1;
+  --color-background-success:#27500A;--color-text-success:#C0DD97;
+  --color-background-warning:#633806;--color-text-warning:#FAC775;
+  --color-text-primary:#ecece9;--color-text-secondary:#b4b2a9;
+  --color-border-tertiary:rgba(255,255,255,.15);--color-border-secondary:rgba(255,255,255,.3);
+ }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary);min-height:100vh}
+button{font-family:inherit;color:var(--color-text-primary);background:transparent;border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer}
+button:active{transform:scale(.98)}
+input,select,textarea{font-family:inherit;font-size:14px;padding:8px;border:1px solid var(--color-border-tertiary);border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary)}
+#qz{max-width:520px;margin:0 auto;padding:24px 14px;font-size:15px}
+.qz-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem 1.25rem;text-align:center;position:relative;overflow:hidden}
+.qz-big{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--border-radius-lg);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.qz-grid{display:grid;gap:8px;margin:1rem auto;justify-content:center}
+.qz-cell{aspect-ratio:1;border-radius:8px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);touch-action:manipulation}
+.qz-btn{margin:4px;padding:12px 18px;font-size:15px;touch-action:manipulation}
+.qz-bar{height:6px;border-radius:3px;background:var(--color-border-tertiary);overflow:hidden;margin-top:14px}
+.qz-bar>div{height:100%;background:#7F77DD}
+.qz-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.qz-pill{display:inline-block;font-size:12px;padding:3px 12px;border-radius:10px;background:var(--color-background-info);color:var(--color-text-info)}
+.qz-flash{position:absolute;padding:6px 14px;border-radius:8px;background:var(--color-background-warning);color:var(--color-text-warning);font-weight:500;font-size:14px;z-index:2}
+.qz-xp{height:8px;border-radius:4px;background:var(--color-border-tertiary);overflow:hidden;max-width:300px;margin:6px auto}
+.qz-xp>div{height:100%;background:#7F77DD;border-radius:4px}
+@keyframes qzpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+</style>
+</head>
+<body>
+<div id="qz"></div>
+<script>
+(function(){
+var root=document.getElementById('qz');
+var DAY=new Date(),dayKey=DAY.toLocaleDateString('it-IT'),dayNum=Math.floor(DAY.getTime()/864e5);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rng;
+function seedFor(p,rand){rng=mulberry32(rand?((Math.random()*1e9)|0):(dayNum*7919+13+p*1000003))}
+function ri(n){return Math.floor(rng()*n)}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var S,mode='solo',pi=0,players=[],replayRandom=false,seq=[],seqPos=0,endCb=null,store,ROOT;
+function resetS(){S={r:0,st:0,me:0,so:0,bi:0,rAvg:0,stOk:0,meLen:0,soLv:0,biOk:false}}
+function normalize(d){d.settings=d.settings||{};if(!d.settings.p1)d.settings.p1='Giocatore';if(!d.settings.p2)d.settings.p2='Ospite';d.egBest=d.egBest||{};d.egU=d.egU||1;d.xp=d.xp||0;d.games=d.games||0;d.streak=d.streak||0;d.lastDay=d.lastDay||0;d.trapsOk=d.trapsOk||0;d.ach=d.ach||{};return d}
+function loadRoot(){
+ try{ROOT=JSON.parse(localStorage.getItem('quoziente-v2')||'null')}catch(e){ROOT=null}
+ if(!ROOT||!ROOT.profiles){var old=null;try{old=JSON.parse(localStorage.getItem('quoziente-v1')||'null')}catch(e){}
+  var d=old||{};ROOT={cur:'p1',profiles:{p1:{name:(d.settings&&d.settings.p1&&d.settings.p1!=='Giocatore 1')?d.settings.p1:'Giocatore',data:d}}}}
+ if(!ROOT.profiles[ROOT.cur])ROOT.cur=Object.keys(ROOT.profiles)[0];
+ store=normalize(ROOT.profiles[ROOT.cur].data);
+}
+function save(){try{localStorage.setItem('quoziente-v2',JSON.stringify(ROOT))}catch(e){}}
+loadRoot();
+function TM(){return store.settings.easy?1.4:1}
+function lvlInfo(){var xp=store.xp,l=0,req=40;while(xp>=req&&l<100){xp-=req;l++;req=40+4*l}return{l:l,cur:l>=100?req:xp,req:req}}
+function addXp(n){var b=lvlInfo().l;store.xp+=n;save();var a=lvlInfo();return{gain:n,up:a.l>b,l:a.l}}
+function xpBadge(x){return '<p style="font-size:13px;color:var(--color-text-info);margin:8px 0 0">+'+x.gain+' XP'+(x.up?' · <span style="font-weight:500">Sei salito al livello '+x.l+'!</span>':'')+'</p>'}
+function screen(h){root.innerHTML='<div class="qz-card">'+h+'</div>'}
+function head(t){return '<p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 10px">'+t+'</p>'}
+function tl(){return mode==='train'?'Allenamento':'Test '+(seqPos+1)+' di 5'+(mode==='duo'?' · '+esc(players[pi].name):'')}
+function runSeq(arr,cb){seq=arr;seqPos=0;endCb=cb;explain(seq[0])}
+function nextStep(){seqPos++;if(seqPos<seq.length){explain(seq[seqPos])}else{endCb()}}
+var TESTS=[
+{ic:'ti-bolt',n:'Riflessi',d:'Lo schermo parte rosso: aspetta senza toccare. Appena diventa verde, tocca il più in fretta possibile. 3 prove, conta la media. Toccare prima del verde è falsa partenza: 600 ms di penalità.'},
+{ic:'ti-palette',n:'Attenzione',d:'Il nome di un colore scritto con un inchiostro diverso (ROSSO scritto in blu): tocca il colore dell’inchiostro, non la parola. 10 parole a tempo. È il famoso effetto Stroop.'},
+{ic:'ti-grid-dots',n:'Memoria',d:'Le caselle si accendono in sequenza: memorizzala e ripetila. A ogni giro si allunga di una, fino a 12. Al primo errore il test finisce.'},
+{ic:'ti-flame',n:'Pressione',d:'Trova la casella di tonalità diversa prima che scada il tempo. 12 livelli: caselle sempre più numerose e simili, tempo sempre più corto, e il gioco proverà a distrarti con falsi allarmi.'},
+{ic:'ti-alert-triangle',n:'La trappola',d:'Una sola domanda, senza cronometro. Sembra facile, ed è proprio questo il problema: la prima risposta che ti viene in mente potrebbe essere una trappola del tuo stesso cervello.'}];
+var BQ=[
+{q:'Una racchetta e una pallina costano 1,10 € in totale. La racchetta costa 1 € più della pallina. Quanto costa la pallina?',o:['10 centesimi','5 centesimi','1 centesimo'],ok:1,name:'Pensiero veloce',why:'Se la pallina costasse 10 cent, la racchetta ne costerebbe 1,10 e il totale 1,20 €. La pallina costa 5 centesimi. Il “sistema veloce” del cervello spara la prima risposta plausibile.'},
+{q:'Lanci una moneta equilibrata ed è uscita testa 5 volte di fila. Al sesto lancio cosa è più probabile?',o:['Croce: deve riequilibrarsi','Testa: è in serie fortunata','Sono ugualmente probabili'],ok:2,name:'Fallacia del giocatore',why:'La moneta non ha memoria: ogni lancio resta al 50%. Credere che la sorte “debba riequilibrarsi” è la fallacia che svuota i portafogli al casinò.'},
+{q:'Marta ha 31 anni, è laureata in filosofia e da studentessa era attivissima nei movimenti per i diritti civili. Cosa è più probabile?',o:['Marta lavora in banca','Marta lavora in banca ed è attivista'],ok:0,name:'Fallacia della congiunzione',why:'Due condizioni insieme non possono essere più probabili di una sola: ogni “bancaria attivista” è anche “bancaria”. È il problema di Linda di Kahneman e Tversky.'},
+{q:'Una giacca è esposta a 300 € “scontata” a 150 €, ma il prezzo pieno non è mai esistito. Perché sembra comunque un affare?',o:['Perché lo è','Per l’effetto ancoraggio: il primo numero fa da riferimento','Perché 150 è un prezzo onesto'],ok:1,name:'Ancoraggio',why:'Il primo numero che vediamo diventa l’àncora con cui valutiamo tutto il resto, anche se è arbitrario. I “prezzi barrati” esistono per questo.'},
+{q:'Sei a metà di un film bruttissimo al cinema, biglietto già pagato. Razionalmente, cosa conviene fare?',o:['Restare: ho pagato','Uscire: i soldi sono spesi comunque','Restare ma guardare il telefono'],ok:1,name:'Costo affondato',why:'Il biglietto è speso in ogni caso: l’unica scelta vera è come usare la prossima ora. Restare “per non sprecare” spreca anche il tempo.'},
+{q:'Nella Seconda guerra mondiale si voleva corazzare gli aerei dove i velivoli rientrati mostravano più fori. L’idea giusta era…',o:['Corazzare dove c’erano i fori','Corazzare dove NON c’erano fori','Non corazzare nulla'],ok:1,name:'Bias di sopravvivenza',why:'Gli aerei rientrati erano sopravvissuti ai colpi in quei punti: quelli colpiti altrove non tornavano. Vediamo solo i sopravvissuti, mai i caduti.'},
+{q:'Due chirurghi descrivono lo stesso intervento: “90% di sopravvivenza” e “10% di mortalità”. I dati sono…',o:['Diversi: il primo è più sicuro','Identici: cambia solo la cornice','Diversi: il secondo è più onesto'],ok:1,name:'Effetto framing',why:'È lo stesso identico dato, ma la formulazione positiva convince molto di più. La cornice cambia la decisione, non i fatti.'},
+{q:'Regola da verificare: “se una carta ha una vocale, sul retro ha un numero pari”. Carte sul tavolo: A, K, 2, 7. Quali due giri?',o:['A e 2','A e 7','K e 2'],ok:1,name:'Bias di conferma',why:'La 2 non può smentire la regola (la regola non dice che i pari hanno vocali). Va girata la 7: se dietro c’è una vocale, la regola crolla. Cerchiamo conferme, non smentite.'}];
+var EG=[
+{q:'Il padre di Luca ha tre figli: il primo si chiama Qui, il secondo Quo. Come si chiama il terzo?',o:['Qua','Luca','Quo junior'],ok:1,why:'La frase inizia con “il padre di Luca”: il terzo figlio è Luca.'},
+{q:'Alcuni mesi hanno 30 giorni, altri 31. Quanti mesi hanno 28 giorni?',o:['Uno','Tutti e dodici','Dipende dall’anno'],ok:1,why:'Tutti i mesi hanno almeno 28 giorni.'},
+{q:'Quanto fa la metà di 2, più 2?',o:['2','3','4'],ok:1,why:'La metà di 2 è 1, più 2 fa 3.'},
+{q:'Un contadino ha 17 pecore. Tutte tranne 9 muoiono. Quante ne restano?',o:['8','9','17'],ok:1,why:'“Tutte tranne 9” significa che 9 sopravvivono.'},
+{q:'Pesa di più un chilo di ferro o un chilo di piume?',o:['Il ferro','Le piume','Pesano uguale'],ok:2,why:'Un chilo è un chilo: l’intuito confonde peso e densità.'},
+{q:'Prima che venisse scoperto l’Everest, qual era la montagna più alta della Terra?',o:['Il K2','Sempre l’Everest','Il Monte Bianco'],ok:1,why:'Era comunque l’Everest: esisteva anche prima di essere scoperto.'},
+{q:'Un treno elettrico viaggia verso nord, il vento soffia da est. Verso dove va il fumo?',o:['Verso ovest','Verso sud','Non c’è fumo'],ok:2,why:'È un treno elettrico: niente fumo.'},
+{q:'In una gara superi il secondo classificato. In che posizione sei ora?',o:['Primo','Secondo','Terzo'],ok:1,why:'Se superi il secondo prendi il suo posto: sei secondo.'},
+{q:'Quante volte puoi sottrarre 5 da 25?',o:['Cinque volte','Una volta sola','Infinite volte'],ok:1,why:'Dopo la prima sottrazione il numero non è più 25.'},
+{q:'Il medico ti dà 3 pillole, una ogni mezz’ora. Quanto durano?',o:['Un’ora','Un’ora e mezza','Mezz’ora'],ok:0,why:'Prima subito, seconda dopo 30 minuti, terza dopo 60: un’ora.'},
+{q:'Continua la sequenza: 2, 4, 8, 16…',o:['24','32','20'],ok:1,why:'Ogni numero raddoppia: 16 × 2 = 32.'},
+{q:'Continua la sequenza: 1, 1, 2, 3, 5, 8…',o:['11','13','16'],ok:1,why:'Fibonacci: ogni numero è la somma dei due precedenti (5+8=13).'},
+{q:'Se 3 gatti catturano 3 topi in 3 minuti, quanti gatti servono per 100 topi in 100 minuti?',o:['3','100','33'],ok:0,why:'Ogni gatto cattura un topo ogni 3 minuti: 3 gatti bastano.'},
+{q:'Un mattone pesa un chilo più mezzo mattone. Quanto pesa un mattone intero?',o:['1,5 kg','2 kg','3 kg'],ok:1,why:'Se M = 1 + M/2, allora M = 2 kg.'},
+{q:'Cosa rappresenta questa sequenza: 31, 28, 31, 30, 31…',o:['Numeri primi','I giorni dei mesi','Una sequenza casuale'],ok:1,why:'Gennaio 31, febbraio 28, marzo 31, aprile 30…'},
+{q:'Un caffè e una brioche costano 2,20 €. La brioche costa 2 € più del caffè. Quanto costa il caffè?',o:['20 centesimi','10 centesimi','25 centesimi'],ok:1,why:'Caffè 10 cent, brioche 2,10 €: solo così il totale è 2,20 con 2 € di differenza.'},
+{q:'Le ninfee di uno stagno raddoppiano ogni giorno e in 48 giorni lo coprono tutto. Quando ne coprono metà?',o:['Al giorno 24','Al giorno 47','Al giorno 12'],ok:1,why:'Il giorno prima di coprire tutto coprivano metà: 47.'},
+{q:'Lancio due monete e ti dico che almeno una è testa. Probabilità che lo siano entrambe?',o:['1 su 2','1 su 3','1 su 4'],ok:1,why:'Casi possibili: TT, TC, CT (CC escluso): 1 su 3.'},
+{q:'Paolo è timido, ordinato e ama i libri. È più probabile che sia bibliotecario o agricoltore?',o:['Bibliotecario','Agricoltore','Uguale'],ok:1,why:'Gli agricoltori sono molti di più: anche se pochi corrispondono al profilo, in assoluto restano di più.'},
+{q:'Un dado ha dato 6 per tre volte di fila. Al prossimo lancio, il 6 è…',o:['Meno probabile','Più probabile','Probabile come sempre: 1 su 6'],ok:2,why:'Il dado non ha memoria.'},
+{q:'Più ne togli, più diventa grande. Che cos’è?',o:['Un debito','Un buco','Un segreto'],ok:1,why:'Ogni palata di terra tolta rende il buco più grande.'},
+{q:'Parla senza bocca e risponde senza orecchie. Che cos’è?',o:['L’eco','Il vento','Un registratore'],ok:0,why:'L’eco risponde a qualunque suono.'},
+{q:'Cosa si bagna mentre asciuga?',o:['Il sapone','L’asciugamano','Il sole'],ok:1,why:'L’asciugamano si bagna asciugando te.'},
+{q:'Ho città ma niente case, fiumi ma niente acqua, foreste ma niente alberi. Cosa sono?',o:['Un sogno','Una mappa','Un videogioco'],ok:1,why:'Una mappa rappresenta tutto senza contenere nulla.'},
+{q:'Appartiene a te, ma lo usano più gli altri. Che cos’è?',o:['Il tuo telefono','Il tuo nome','Il tuo tempo'],ok:1,why:'Il tuo nome lo pronunciano soprattutto gli altri.'},
+{q:'Calcola a mente: 1000 + 40 + 1000 + 30 + 1000 + 20 + 1000 + 10 = ?',o:['5000','4100','4000'],ok:1,why:'Il totale è 4100: gli ultimi “+10” spingono ad arrotondare al migliaio.'},
+{q:'Un aereo precipita sul confine tra Italia e Svizzera. Dove seppelliscono i superstiti?',o:['In Italia','In Svizzera','Da nessuna parte'],ok:2,why:'I superstiti sono vivi.'},
+{q:'Quanti secondi ci sono in un’ora?',o:['360','3600','6000'],ok:1,why:'60 × 60 = 3600.'},
+{q:'Quale numero moltiplicato per se stesso dà 169?',o:['12','13','14'],ok:1,why:'13 × 13 = 169.'},
+{q:'Scrivendo tutti i numeri da 1 a 100, quante volte scrivi la cifra 9?',o:['10','11','20'],ok:2,why:'10 volte come unità (9, 19… 99) più 10 nella decina 90–99: 20.'},
+{q:'Quanti animali di ogni specie portò Mosè sull’arca?',o:['Due','Sette','Nessuno'],ok:2,why:'L’arca era di Noè, non di Mosè.'},
+{q:'Quale di queste parole si legge uguale al contrario?',o:['ANNA','LUCA','PAOLA'],ok:0,why:'ANNA è un palindromo.'},
+{q:'Un mese fa era marzo e tra un mese sarà maggio. Che mese è adesso?',o:['Marzo','Aprile','Maggio'],ok:1,why:'Aprile: dopo marzo e prima di maggio.'},
+{q:'Quale parola è scritta sempre in modo sbagliato nel dizionario?',o:['Nessuna','La parola “sbagliato”','La parola “errore”'],ok:1,why:'Gioco di parole: la parola “sbagliato” è scritta… “sbagliato”.'},
+{q:'Quante lettere F in: “FINISCI I FOGLI PRIMA DI FARE FESTA”?',o:['3','4','5'],ok:1,why:'Finisci, fogli, fare, festa: 4.'},
+{q:'Tre interruttori, una lampadina di sopra, puoi salire una volta sola. Come scopri quello giusto?',o:['Impossibile','Accendo il primo 5 minuti, lo spengo, accendo il secondo e salgo','Li accendo tutti insieme'],ok:1,why:'Accesa = secondo; spenta ma calda = primo; spenta e fredda = terzo.'},
+{q:'Un uomo senza fratelli né sorelle guarda un ritratto: “Il padre di quest’uomo è il figlio di mio padre”. Chi è?',o:['Lui stesso','Suo figlio','Suo padre'],ok:1,why:'“Il figlio di mio padre” è lui: quindi nel ritratto c’è suo figlio.'},
+{q:'5 macchine fanno 5 pezzi in 5 minuti. Quanto impiegano 100 macchine per 100 pezzi?',o:['100 minuti','5 minuti','20 minuti'],ok:1,why:'Ogni macchina fa un pezzo in 5 minuti.'},
+{q:'Tra due anni avrò il doppio degli anni che avevo cinque anni fa. Quanti anni ho?',o:['10','12','14'],ok:1,why:'x + 2 = 2(x − 5) → x = 12.'},
+{q:'Continua: 1, 11, 21, 1211, 111221…',o:['312211','122111','211211'],ok:0,why:'Ogni riga legge la precedente: tre 1, due 2, un 1 → 312211.'},
+{q:'Famiglia con due figli, almeno uno è maschio. Probabilità che lo siano entrambi?',o:['1 su 2','1 su 3','1 su 4'],ok:1,why:'MM, MF, FM (FF escluso): 1 su 3.'},
+{q:'Tre porte, un premio. Scegli, il conduttore apre una porta vuota e ti offre di cambiare. Conviene?',o:['È indifferente','Sì: cambiando vinci 2 su 3','No'],ok:1,why:'Monty Hall: la prima scelta vince 1 su 3, cambiare vince 2 su 3.'},
+{q:'La frase “questa frase è falsa” è…',o:['Vera','Falsa','Un paradosso'],ok:2,why:'Se vera è falsa e viceversa: paradosso del mentitore.'},
+{q:'Quanti quadrati in una griglia 3×3?',o:['9','13','14'],ok:2,why:'9 da 1×1, 4 da 2×2, 1 da 3×3: 14.'},
+{q:'Bottiglia e tappo costano 1,10 €. La bottiglia costa 1 € più del tappo. Il tappo?',o:['10 centesimi','5 centesimi','1 centesimo'],ok:1,why:'Tappo 5 cent, bottiglia 1,05 €.'},
+{q:'Ha un collo ma non ha la testa. Che cos’è?',o:['La bottiglia','Il cigno','La giraffa'],ok:0,why:'Il collo della bottiglia.'},
+{q:'Ha i denti ma non morde mai. Che cos’è?',o:['Il pettine','Il cane','Lo squalo'],ok:0,why:'I denti del pettine.'},
+{q:'Ha un letto ma non dorme, ha una foce ma non parla. Che cos’è?',o:['Il fiume','Il lago','Il mare'],ok:0,why:'Il letto e la foce del fiume.'},
+{q:'Viaggia per il mondo restando sempre nel suo angolo. Che cos’è?',o:['Il francobollo','La valigia','Il passaporto'],ok:0,why:'Il francobollo viaggia incollato nell’angolo della busta.'},
+{q:'Più è nera, più è pulita. Che cos’è?',o:['La lavagna','La padella','La notte'],ok:0,why:'Una lavagna tutta nera è una lavagna appena pulita.'},
+{q:'Quanto fa 40 + 40 × 0 + 1?',o:['1','41','81'],ok:1,why:'Prima la moltiplicazione: 40 + 0 + 1 = 41.'},
+{q:'Dividi 30 per mezzo e aggiungi 10. Quanto ottieni?',o:['25','70','40'],ok:1,why:'30 diviso ½ fa 60 (non 15), più 10 = 70.'},
+{q:'Quanti minuti ci sono in un giorno?',o:['1440','1240','2440'],ok:0,why:'60 × 24 = 1440.'},
+{q:'Un numero pari più un numero dispari dà sempre un risultato…',o:['Pari','Dispari','Dipende'],ok:1,why:'Pari + dispari = dispari, sempre.'},
+{q:'Qual è l’unico numero primo pari?',o:['0','2','4'],ok:1,why:'Il 2: tutti gli altri pari sono divisibili per 2.'},
+{q:'Tutti i Bla sono Blu. Alcuni Blu sono Bli. Quindi…',o:['Alcuni Bla sono Bli','Tutti i Blu sono Bla','Non si può dire con certezza'],ok:2,why:'I Bla potrebbero stare tutti nella parte di Blu che non è Bli: il sillogismo non conclude.'},
+{q:'Maria è più alta di Anna, Anna è più alta di Sara. Chi è la più bassa?',o:['Maria','Anna','Sara'],ok:2,why:'Transitività: Maria > Anna > Sara.'},
+{q:'“Se piove, porto l’ombrello.” Oggi ho l’ombrello. Quindi…',o:['Piove di sicuro','Forse piove, forse no','Non piove'],ok:1,why:'Posso portare l’ombrello per mille motivi: affermare il conseguente è un errore logico.'},
+{q:'Due padri e due figli mangiano 3 uova, una a testa, e bastano. Com’è possibile?',o:['Sono nonno, padre e figlio','Un uovo era doppio','È impossibile'],ok:0,why:'Tre persone: il padre è anche figlio del nonno.'},
+{q:'Quale lettera viene dopo nella serie: U, D, T, Q, C…',o:['S','N','E'],ok:0,why:'Iniziali di uno, due, tre, quattro, cinque… sei.'},
+{q:'Cassetto al buio: 10 calzini neri e 10 blu. Quanti ne prendi per avere di sicuro un paio uguale?',o:['2','3','11'],ok:1,why:'Con 3 calzini e 2 colori, almeno due saranno uguali (principio dei cassetti).'},
+{q:'Compri 1 biglietto su 100 di una lotteria. Comprandone 2, la probabilità di vincere…',o:['Raddoppia','Aumenta di poco','Resta uguale'],ok:0,why:'Da 1/100 a 2/100: esattamente il doppio.'},
+{q:'Un “esperto” azzecca le previsioni il 50% delle volte. Quanto è utile?',o:['Abbastanza utile','Quanto lanciare una moneta','Molto utile'],ok:1,why:'Il 50% su due esiti è il caso puro: la moneta fa altrettanto, gratis.'},
+{q:'Hai pagato 50 € per un concerto, ma la sera diluvia e non hai voglia. Razionalmente, i 50 €…',o:['Contano: devi andare','Sono spesi comunque: decidi solo se ti va','Li recuperi andando'],ok:1,why:'Costo affondato: i soldi non tornano in nessun caso. L’unica variabile vera è la tua serata.'},
+{q:'Dopo un disastro aereo in TV, molti credono che volare sia diventato più pericoloso. È il bias di…',o:['Disponibilità','Conferma','Ancoraggio'],ok:0,why:'Giudichiamo probabile ciò che ricordiamo facilmente: un disastro in TV è memorabile, non frequente.'},
+{q:'Cosa attraversa il vetro senza romperlo?',o:['La luce','Il vento','Il suono'],ok:0,why:'La luce passa attraverso il vetro intatto.'},
+{q:'Compare una volta in un minuto, due volte in un momento, mai in cent’anni. Cosa?',o:['La lettera M','La lettera O','Il tempo'],ok:0,why:'“Minuto” ha una M, “momento” due, “cent’anni” nessuna.'},
+{q:'Più ce n’è, meno vedi. Che cos’è?',o:['Il buio','La luce','La gente'],ok:0,why:'Più buio c’è, meno si vede.'},
+{q:'Cammina senza gambe e piange senza occhi. Che cos’è?',o:['La nuvola','Il fiume','L’ombra'],ok:0,why:'La nuvola si muove col vento e “piange” pioggia.'},
+{q:'Si rompe appena la nomini. Che cos’è?',o:['La promessa','Il silenzio','La fiducia'],ok:1,why:'Basta dire “silenzio” per romperlo.'},
+{q:'Continua: 1, 4, 9, 16, 25…',o:['30','36','49'],ok:1,why:'Sono i quadrati: 6² = 36.'},
+{q:'Continua: 2, 3, 5, 7, 11…',o:['12','13','15'],ok:1,why:'Sono i numeri primi: dopo 11 viene 13.'},
+{q:'Continua: 1, 2, 6, 24, 120…',o:['620','720','240'],ok:1,why:'Fattoriali: 1!, 2!, 3!… 6! = 720.'},
+{q:'Quale numero manca: 8, 27, ?, 125',o:['64','81','100'],ok:0,why:'Sono i cubi: 2³, 3³, 4³ (=64), 5³.'},
+{q:'Continua: 21, 32, 43, 54…',o:['64','65','66'],ok:1,why:'Si somma 11 ogni volta: 54 + 11 = 65.'},
+{q:'Il dottore ha un fratello, ma il fratello dice di non avere fratelli. Com’è possibile?',o:['Il fratello mente','Il dottore è una donna','Sono gemelli'],ok:1,why:'Il dottore è sua sorella: il bias ci fa immaginare “dottore” maschio.'},
+{q:'Pesa di più 100 kg di cemento o 100 kg di zucchero filato?',o:['Il cemento','Lo zucchero filato','Uguale'],ok:2,why:'100 kg sono 100 kg, anche se lo zucchero filato occupa un camion.'},
+{q:'Quanti compleanni festeggia in media una persona ogni anno?',o:['Uno','Dipende dall’età','Uno ogni 4 anni'],ok:0,why:'Un compleanno l’anno, per tutti. Cambiano gli anni compiuti, non i compleanni.'},
+{q:'Un uomo può sposare la sorella di sua vedova?',o:['Sì, se è maggiorenne','No: se ha una vedova, è morto','Solo con un permesso'],ok:1,why:'Se esiste “sua vedova”, lui non c’è più.'},
+{q:'Alcuni gatti hanno la coda corta. Fuffi è un gatto. Quindi Fuffi…',o:['Ha la coda corta','Potrebbe averla corta oppure no','Non ha la coda'],ok:1,why:'“Alcuni” non dice nulla sul singolo caso.'},
+{q:'Un uomo chiede un bicchiere d’acqua, il barista estrae una pistola, l’uomo ringrazia e se ne va. Perché?',o:['Era una rapina','Aveva il singhiozzo','Era uno scherzo'],ok:1,why:'Voleva l’acqua per il singhiozzo: lo spavento l’ha curato lo stesso.'},
+{q:'Romeo e Giulietta giacciono a terra senza ferite, tra vetri rotti e acqua. Chi sono?',o:['Due attori','Due pesci rossi','Due sonnambuli'],ok:1,why:'La loro boccia di vetro è caduta.'},
+{q:'Vive al 20° piano: ogni giorno scende in ascensore, ma al ritorno sale fino al 10° e prosegue a piedi. Se piove arriva al 20°. Perché?',o:['Fa esercizio','È basso: arriva solo al pulsante 10, con l’ombrello arriva al 20','L’ascensore si ferma al 10'],ok:1,why:'È una persona bassa: senza ombrello non raggiunge il pulsante del 20° piano.'},
+{q:'Più ne fai, più ne lasci dietro di te. Cosa?',o:['Impronte','Ricordi','Soldi'],ok:0,why:'Più passi fai, più impronte lasci.'},
+{q:'Quale invenzione permette di guardare attraverso un muro?',o:['La radiografia','La finestra','Il binocolo'],ok:1,why:'Semplicemente la finestra: la risposta era nel muro stesso.'},
+{q:'Quante E ci sono in “PRECIPITEVOLISSIMEVOLMENTE”?',o:['4','5','6'],ok:1,why:'prEcipitEvolissimEvolmEntE: cinque E.'},
+{q:'Leggi: “Parigi nel mese di di maggio”. Cosa noti?',o:['Niente di strano','C’è un “di” ripetuto','Manca una virgola'],ok:1,why:'Il cervello salta la ripetizione: “di di” passa inosservato a quasi tutti.'},
+{q:'Quante vocali ci sono nella parola “AIUOLE”?',o:['4','5','6'],ok:1,why:'A, I, U, O, E: tutte e cinque le vocali in una parola sola.'},
+{q:'Che giorno viene tre giorni dopo il giorno prima di mercoledì?',o:['Giovedì','Venerdì','Sabato'],ok:1,why:'Il giorno prima di mercoledì è martedì; tre giorni dopo è venerdì.'},
+{q:'Quale parola formano le iniziali di: Rana, Oca, Mucca, Asino?',o:['ROMA','RAMO','AMOR'],ok:0,why:'R-O-M-A, nell’ordine dato.'},
+{q:'Una lumaca risale un pozzo di 10 metri: di giorno sale 3 m, di notte scivola di 2. In quanti giorni esce?',o:['10','8','7'],ok:1,why:'Dopo 7 giorni è a 7 m; l’ottavo giorno sale a 10 ed esce prima di scivolare.'},
+{q:'Tre amici pagano 30 €, il cameriere rende 5: tengono 1 a testa e lasciano 2 di mancia. 9×3=27, più 2 = 29. Dov’è l’euro mancante?',o:['L’ha preso il cameriere','Non manca nulla: il conto è fuorviante','È un errore di resto'],ok:1,why:'I 27 € includono già i 2 di mancia (25 del conto + 2). Sommare 27+2 mescola due conti diversi.'},
+{q:'5 persone si stringono la mano tutte una volta. Quante strette di mano?',o:['10','20','25'],ok:0,why:'Sono le coppie possibili: 5×4 diviso 2 = 10.'},
+{q:'Un orologio segna le 3:15. Che angolo c’è tra le lancette?',o:['0 gradi','7,5 gradi','15 gradi'],ok:1,why:'I minuti sono sul 3, ma la lancetta delle ore si è già spostata di un quarto d’ora: 7,5 gradi.'},
+{q:'Se ieri fosse stato domani, oggi sarebbe sabato. Che giorno è oggi in realtà?',o:['Giovedì','Venerdì','Domenica'],ok:0,why:'Perché il “ieri” di sabato (venerdì) sia domani, oggi dev’essere giovedì.'},
+{q:'Due corde bruciano in un’ora ciascuna ma in modo irregolare. Come misuri 45 minuti?',o:['Impossibile','Accendo la prima dai due capi e la seconda da uno; quando la prima finisce, accendo l’altro capo della seconda','Taglio le corde a metà'],ok:1,why:'La prima accesa dai due capi dura 30 minuti; alla seconda restano 30 minuti, che accesa anche dall’altro capo diventano 15. Totale 45.'},
+{q:'Un treno lungo 1 km entra in una galleria lunga 1 km a 60 km/h. Quanto impiega ad attraversarla del tutto?',o:['1 minuto','2 minuti','3 minuti'],ok:1,why:'La coda esce dopo che il treno ha percorso 2 km: a 60 km/h sono 2 minuti.'},
+{q:'9 monete identiche, una è più leggera. Quante pesate servono al minimo con una bilancia a due piatti?',o:['2','3','4'],ok:0,why:'Tre gruppi da 3: una pesata trova il gruppo, la seconda trova la moneta.'},
+{q:'L’età del padre è il triplo di quella del figlio; tra 12 anni sarà il doppio. Quanti anni ha il figlio?',o:['10','12','14'],ok:1,why:'3x + 12 = 2(x + 12) → x = 12.'},
+{q:'Due porte: libertà o fine. Due guardiani: uno dice sempre il vero, l’altro mente sempre. Una sola domanda: quale?',o:['“Qual è la porta giusta?”','“Quale porta mi indicherebbe l’altro guardiano?”, poi scelgo l’opposta','“Tu menti?”'],ok:1,why:'Entrambi i guardiani, sinceri o bugiardi, indicherebbero la porta sbagliata: basta scegliere l’altra.'}];
+var EGN=Math.floor(EG.length/5);
+function egSolved(){var s=0;for(var k in store.egBest)s+=store.egBest[k];return s}
+var ACH=[
+['primo','Primo passo','Completa il tuo primo check del giorno',function(c){return store.games>=1}],
+['streak3','Tre di fila','Streak di 3 giorni consecutivi',function(){return store.streak>=3}],
+['streak7','Una settimana','Streak di 7 giorni consecutivi',function(){return store.streak>=7}],
+['top900','Fuoriclasse','900 o più punti in un check',function(c){return c&&c.total>=900}],
+['fulmine','Fulmine','Media riflessi sotto i 250 ms',function(c){return c&&c.res&&c.res.rAvg>0&&c.res.rAvg<250}],
+['memoria10','Elefante','Sequenza di memoria da 10 o più',function(c){return c&&c.res&&c.res.meLen>=10}],
+['stroopok','Occhio di falco','10 su 10 nel test Attenzione',function(c){return c&&c.res&&c.res.stOk>=10}],
+['sangue','Sangue freddo','Supera il livello 10 di Pressione',function(c){return c&&c.res&&c.res.soLv>=10}],
+['anti5','Mente lucida','Evita 5 trappole del giorno',function(){return store.trapsOk>=5}],
+['eg25','Enigmista','Risolvi 25 enigmi',function(){return egSolved()>=25}],
+['eg50','Maestro di enigmi','Risolvi 50 enigmi',function(){return egSolved()>=50}],
+['eg100','Sfinge','Risolvi tutti e 100 gli enigmi',function(){return egSolved()>=EG.length}],
+['lv10','Veterano','Raggiungi il livello 10',function(){return lvlInfo().l>=10}],
+['lv25','Élite','Raggiungi il livello 25',function(){return lvlInfo().l>=25}],
+['lv50','Leggenda','Raggiungi il livello 50',function(){return lvlInfo().l>=50}],
+['duo','Duellante','Completa una sfida a due',function(c){return !!(c&&c.duo)}]];
+function checkAch(c){var nu=[];ACH.forEach(function(a){if(!store.ach[a[0]]&&a[3](c)){store.ach[a[0]]=true;nu.push(a)}});if(nu.length)save();return nu}
+function achHtml(nu){return nu.map(function(a){return '<p style="font-size:13px;color:var(--color-text-warning);margin:4px 0 0"><i class="ti ti-trophy" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Trofeo sbloccato: <span style="font-weight:500">'+a[1]+'</span></p>'}).join('')}
+function achCount(){var n=0;for(var k in store.ach)n++;return n}
+function menu(){
+ mode='solo';pi=0;players=[];replayRandom=false;
+ var li=lvlInfo();
+ var streak=store.streak>0?'<span class="qz-pill" style="margin-left:6px;background:var(--color-background-warning);color:var(--color-text-warning)"><i class="ti ti-flame" aria-hidden="true" style="font-size:13px;vertical-align:-2px"></i> '+store.streak+(store.streak===1?' giorno':' giorni')+'</span>':'';
+ var stats='Record: '+(store.best||'—')+' · Enigmi: '+egSolved()+'/'+EG.length+' · Trofei: '+achCount()+'/'+ACH.length;
+ screen('<p style="font-size:13px;color:var(--color-text-secondary);margin:0">'+esc(ROOT.profiles[ROOT.cur].name)+' · '+dayKey+'</p><p style="font-size:26px;font-weight:500;margin:4px 0 6px">Quoziente</p><span class="qz-pill">Livello '+li.l+' di 100</span>'+streak+'<div class="qz-xp"><div style="width:'+Math.round(li.cur/li.req*100)+'%"></div></div><p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 14px">'+li.cur+'/'+li.req+' XP per il prossimo livello</p><div style="display:flex;flex-direction:column;gap:8px;max-width:290px;margin:0 auto 10px"><button class="qz-btn" id="qz-solo" style="margin:0;font-size:16px"><i class="ti ti-calendar" aria-hidden="true" style="font-size:17px;vertical-align:-2px"></i> Check del giorno</button><button class="qz-btn" id="qz-eg" style="margin:0;font-size:16px"><i class="ti ti-bulb" aria-hidden="true" style="font-size:17px;vertical-align:-2px"></i> Enigmi e rompicapi</button><button class="qz-btn" id="qz-duo" style="margin:0"><i class="ti ti-users" aria-hidden="true" style="font-size:17px;vertical-align:-2px"></i> Sfida a due</button><button class="qz-btn" id="qz-train" style="margin:0"><i class="ti ti-barbell" aria-hidden="true" style="font-size:17px;vertical-align:-2px"></i> Allenamento</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:290px;margin:0 auto 14px"><button class="qz-btn" id="qz-tro" style="margin:0;font-size:13px"><i class="ti ti-trophy" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Trofei</button><button class="qz-btn" id="qz-acc" style="margin:0;font-size:13px"><i class="ti ti-user-circle" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Account</button><button class="qz-btn" id="qz-how" style="margin:0;font-size:13px"><i class="ti ti-help" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Come si gioca</button><button class="qz-btn" id="qz-set" style="margin:0;font-size:13px"><i class="ti ti-settings" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Impostazioni</button></div><p style="font-size:12px;color:var(--color-text-secondary)">'+stats+'</p>');
+ document.getElementById('qz-solo').onclick=function(){mode='solo';pi=0;players=[{name:store.settings.p1}];seedFor(0,false);resetS();runSeq([0,1,2,3,4],playerDone)};
+ document.getElementById('qz-duo').onclick=function(){mode='duo';pi=0;players=[{name:store.settings.p1},{name:store.settings.p2}];seedFor(0,false);resetS();runSeq([0,1,2,3,4],playerDone)};
+ document.getElementById('qz-eg').onclick=enigmiMenu;
+ document.getElementById('qz-train').onclick=trainMenu;
+ document.getElementById('qz-tro').onclick=trophies;
+ document.getElementById('qz-acc').onclick=account;
+ document.getElementById('qz-how').onclick=how;
+ document.getElementById('qz-set').onclick=settings;
+}
+function trophies(){
+ screen(head('Trofei · '+achCount()+'/'+ACH.length)+'<div style="text-align:left;max-width:400px;margin:0 auto 12px">'+ACH.map(function(a){var got=!!store.ach[a[0]];return '<div class="qz-row" style="opacity:'+(got?'1':'.5')+'"><i class="ti '+(got?'ti-trophy':'ti-lock')+'" aria-hidden="true" style="font-size:18px;color:'+(got?'var(--color-text-warning)':'var(--color-text-secondary)')+'"></i><span style="font-weight:500;min-width:130px">'+a[1]+'</span><span style="color:var(--color-text-secondary);flex:1;font-size:13px">'+a[2]+'</span></div>'}).join('')+'</div><button class="qz-btn" id="qz-back">Torna al menu</button>');
+ document.getElementById('qz-back').onclick=menu;
+}
+function account(){
+ var ids=Object.keys(ROOT.profiles);
+ var rows=ids.map(function(id){var p=ROOT.profiles[id],cur=id===ROOT.cur;
+  return '<div class="qz-row"><i class="ti ti-user-circle" aria-hidden="true" style="font-size:18px;color:'+(cur?'var(--color-text-info)':'var(--color-text-secondary)')+'"></i><span style="font-weight:'+(cur?'500':'400')+';flex:1;text-align:left">'+esc(p.name)+(cur?' <span class="qz-pill" style="font-size:11px">attivo</span>':'')+'</span>'+(cur?'':'<button class="qz-btn" data-sw="'+id+'" style="margin:0;font-size:12px;padding:5px 10px">Usa</button>')+(ids.length>1?'<button class="qz-btn" data-del="'+id+'" style="margin:0;font-size:12px;padding:5px 10px;color:var(--color-text-danger)">Elimina</button>':'')+'</div>'}).join('');
+ screen(head('Account e profili')+'<div style="text-align:left;max-width:380px;margin:0 auto">'+rows+'<div style="display:flex;gap:8px;margin:12px 0"><input id="qz-np" placeholder="Nome nuovo profilo" maxlength="14" style="flex:1"><button class="qz-btn" id="qz-add" style="margin:0">Crea</button></div><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5;margin:10px 0 6px"><span style="font-weight:500;color:var(--color-text-primary)">Backup del progresso.</span> Esporta un codice e incollalo su un altro dispositivo per portare con te livello, trofei ed enigmi.</p><div style="display:flex;gap:8px;margin:0 0 10px"><button class="qz-btn" id="qz-exp" style="margin:0;font-size:13px">Esporta codice</button><button class="qz-btn" id="qz-imp" style="margin:0;font-size:13px">Importa codice</button></div><div id="qz-bk"></div><p style="font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin:10px 0 0"><i class="ti ti-brand-google" aria-hidden="true" style="font-size:13px;vertical-align:-2px"></i> L’accesso con Google o Apple richiede la versione pubblicata online con un backend: in questo prototipo i profili restano sul dispositivo e si spostano col codice di backup.</p></div><button class="qz-btn" id="qz-back" style="margin-top:12px">Torna al menu</button>');
+ [].slice.call(root.querySelectorAll('[data-sw]')).forEach(function(b){b.onclick=function(){ROOT.cur=b.dataset.sw;store=normalize(ROOT.profiles[ROOT.cur].data);save();menu()}});
+ [].slice.call(root.querySelectorAll('[data-del]')).forEach(function(b){b.onclick=function(){if(b.textContent!=='Sicuro?'){b.textContent='Sicuro?';return}delete ROOT.profiles[b.dataset.del];if(!ROOT.profiles[ROOT.cur]){ROOT.cur=Object.keys(ROOT.profiles)[0];store=normalize(ROOT.profiles[ROOT.cur].data)}save();account()}});
+ document.getElementById('qz-add').onclick=function(){var n=document.getElementById('qz-np').value.trim();if(!n)return;var id='p'+Date.now();ROOT.profiles[id]={name:n,data:normalize({settings:{p1:n,p2:'Ospite'}})};ROOT.cur=id;store=ROOT.profiles[id].data;save();menu()};
+ document.getElementById('qz-exp').onclick=function(){var code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(ROOT.profiles[ROOT.cur]))))}catch(e){code='errore'}document.getElementById('qz-bk').innerHTML='<textarea readonly style="width:100%;height:80px;font-size:11px">'+code+'</textarea><p style="font-size:12px;color:var(--color-text-secondary)">Copia e conserva questo codice</p>'};
+ document.getElementById('qz-imp').onclick=function(){document.getElementById('qz-bk').innerHTML='<textarea id="qz-in" placeholder="Incolla qui il codice" style="width:100%;height:80px;font-size:11px"></textarea><button class="qz-btn" id="qz-go-imp" style="font-size:13px">Importa profilo</button><p id="qz-imsg" style="font-size:12px;color:var(--color-text-danger)"></p>';
+  document.getElementById('qz-go-imp').onclick=function(){try{var p=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('qz-in').value.trim()))));if(!p||!p.data)throw 0;var id='p'+Date.now();ROOT.profiles[id]={name:(p.name||'Importato')+'',data:normalize(p.data)};ROOT.cur=id;store=ROOT.profiles[id].data;save();menu()}catch(e){document.getElementById('qz-imsg').textContent='Codice non valido.'}}};
+ document.getElementById('qz-back').onclick=menu;
+}
+function how(){
+ screen(head('Come si gioca')+'<div style="text-align:left;max-width:430px;margin:0 auto">'+TESTS.map(function(t){return '<div style="margin:0 0 12px"><p style="font-weight:500;margin:0 0 2px"><i class="ti '+t.ic+'" aria-hidden="true" style="font-size:17px;vertical-align:-2px;color:var(--color-text-info)"></i> '+t.n+'</p><p style="font-size:13px;color:var(--color-text-secondary);margin:0;line-height:1.5">'+t.d+'</p></div>'}).join('')+'<p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5"><span style="font-weight:500;color:var(--color-text-primary)">Livello e streak.</span> Tutto dà XP e fa salire il tuo livello da 0 a 100. Completare il check ogni giorno accende la streak: non spezzarla.</p><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5"><span style="font-weight:500;color:var(--color-text-primary)">Enigmi.</span> '+EGN+' livelli da 5 domande, 100 in tutto: logica, matematica, bias e indovinelli, con spiegazione. Almeno 3 giuste sbloccano il livello dopo.</p><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5"><span style="font-weight:500;color:var(--color-text-primary)">Trofei.</span> '+ACH.length+' imprese da sbloccare giocando.</p><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5"><span style="font-weight:500;color:var(--color-text-primary)">Sfida a due.</span> A turni sullo stesso telefono, con prove diverse per ciascuno.</p></div><button class="qz-btn" id="qz-back">Torna al menu</button>');
+ document.getElementById('qz-back').onclick=menu;
+}
+function settings(){
+ var st=store.settings;
+ screen(head('Impostazioni')+'<div style="text-align:left;max-width:340px;margin:0 auto"><label style="font-size:13px;color:var(--color-text-secondary)">Nome giocatore 1</label><input id="qz-p1" value="'+esc(st.p1)+'" maxlength="14" style="width:100%;margin:4px 0 12px"><label style="font-size:13px;color:var(--color-text-secondary)">Nome giocatore 2 (per la sfida)</label><input id="qz-p2" value="'+esc(st.p2)+'" maxlength="14" style="width:100%;margin:4px 0 12px"><label style="font-size:13px;color:var(--color-text-secondary)">Ritmo di gioco</label><select id="qz-ez" style="width:100%;margin:4px 0 12px"><option value="0">Normale</option><option value="1">Rilassato: più tempo per rispondere</option></select><label style="font-size:13px;color:var(--color-text-secondary)">Distrazioni nel test Pressione</label><select id="qz-dist" style="width:100%;margin:4px 0 14px"><option value="0">Attive (consigliato)</option><option value="1">Disattivate</option></select><button class="qz-btn" id="qz-reset" style="margin:0;font-size:13px;color:var(--color-text-danger)">Azzera questo profilo</button><p id="qz-msg" style="font-size:12px;color:var(--color-text-secondary);min-height:16px;margin:6px 0 0"></p></div><button class="qz-btn" id="qz-saveset" style="font-size:16px;padding:12px 24px">Salva e torna al menu</button>');
+ document.getElementById('qz-ez').value=st.easy?'1':'0';
+ document.getElementById('qz-dist').value=st.nodist?'1':'0';
+ document.getElementById('qz-reset').onclick=function(){var b=this;if(b.textContent!=='Sicuro? Tocca di nuovo'){b.textContent='Sicuro? Tocca di nuovo';return}ROOT.profiles[ROOT.cur].data=normalize({settings:store.settings});store=ROOT.profiles[ROOT.cur].data;save();document.getElementById('qz-msg').textContent='Profilo azzerato.';b.textContent='Azzera questo profilo'};
+ document.getElementById('qz-saveset').onclick=function(){st.p1=document.getElementById('qz-p1').value.trim()||'Giocatore';st.p2=document.getElementById('qz-p2').value.trim()||'Ospite';st.easy=document.getElementById('qz-ez').value==='1';st.nodist=document.getElementById('qz-dist').value==='1';store.settings=st;save();menu()};
+}
+function trainMenu(){
+ screen(head('Allenamento · scegli un test')+'<p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 12px">Prove sempre nuove, punteggio su 200, un po’ di XP. Non tocca record e streak.</p><div style="display:flex;flex-direction:column;gap:8px;max-width:300px;margin:0 auto 12px">'+TESTS.map(function(t,i){return '<button class="qz-btn" data-i="'+i+'" style="margin:0"><i class="ti '+t.ic+'" aria-hidden="true" style="font-size:17px;vertical-align:-2px"></i> '+t.n+'</button>'}).join('')+'</div><button class="qz-btn" id="qz-back" style="font-size:13px">Torna al menu</button>');
+ [].slice.call(root.querySelectorAll('[data-i]')).forEach(function(b){b.onclick=function(){var i=+b.dataset.i;mode='train';seedFor(0,true);resetS();runSeq([i],function(){trainDone(i)})}});
+ document.getElementById('qz-back').onclick=menu;
+}
+function trainDone(i){
+ S.me=clamp((S.meLen-2)*20,0,200);
+ var score=[S.r,S.st,S.me,S.so,S.bi][i];
+ var det=[S.rAvg+' ms di media',S.stOk+'/10 corrette',S.meLen?('sequenza di '+S.meLen):'nessuna completata','livello '+S.soLv+' di 12',S.biOk?'trappola evitata':'ci sei cascato'][i];
+ var x=addXp(Math.max(2,Math.round(score/20)));
+ var nu=checkAch({res:S});
+ screen(head('Allenamento · '+TESTS[i].n)+'<p style="font-size:42px;font-weight:500;margin:2px 0 4px">'+score+'<span style="font-size:16px;color:var(--color-text-secondary)">/200</span></p><p style="font-size:14px;color:var(--color-text-secondary);margin:0">'+det+'</p>'+xpBadge(x)+achHtml(nu)+'<div style="margin-top:16px"><button class="qz-btn" id="qz-re">Riprova</button><button class="qz-btn" id="qz-alt">Altro test</button><button class="qz-btn" id="qz-menu">Menu</button></div>');
+ document.getElementById('qz-re').onclick=function(){seedFor(0,true);resetS();runSeq([i],function(){trainDone(i)})};
+ document.getElementById('qz-alt').onclick=trainMenu;
+ document.getElementById('qz-menu').onclick=menu;
+}
+function enigmiMenu(){
+ var btns='';
+ for(var i=0;i<EGN;i++){
+  var locked=i+1>store.egU,best=store.egBest[i];
+  btns+='<button class="qz-btn" data-l="'+i+'" '+(locked?'disabled style="margin:0;opacity:.45;cursor:default;font-size:13px"':'style="margin:0;font-size:13px"')+'><i class="ti '+(locked?'ti-lock':'ti-bulb')+'" aria-hidden="true" style="font-size:15px;vertical-align:-2px"></i> Liv. '+(i+1)+(best!=null?' <span style="font-size:11px;color:var(--color-text-secondary)">'+best+'/5</span>':'')+'</button>';
+ }
+ screen(head('Enigmi e rompicapi · '+egSolved()+'/'+EG.length+' risolti')+'<p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 12px">5 domande a livello, '+EGN+' livelli a difficoltà crescente. Con almeno 3 giuste sblocchi il successivo. 10 XP a risposta, +20 col livello perfetto.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;max-width:460px;margin:0 auto 12px">'+btns+'</div><button class="qz-btn" id="qz-back" style="font-size:13px">Torna al menu</button>');
+ [].slice.call(root.querySelectorAll('[data-l]')).forEach(function(b){if(!b.disabled)b.onclick=function(){egPlay(+b.dataset.l)}});
+ document.getElementById('qz-back').onclick=menu;
+}
+function egPlay(li){
+ var qs=EG.slice(li*5,li*5+5),idx=0,correct=0;
+ function q(){
+  var e=qs[idx];
+  screen(head('Enigmi · Livello '+(li+1)+' · domanda '+(idx+1)+' di 5')+'<p style="font-size:16px;line-height:1.5;max-width:430px;margin:0 auto 14px;text-align:left">'+e.q+'</p><div style="display:flex;flex-direction:column;gap:8px;max-width:420px;margin:0 auto 10px">'+e.o.map(function(o,i){return '<button class="qz-btn" data-i="'+i+'" style="margin:0">'+o+'</button>'}).join('')+'</div><button class="qz-btn" id="qz-quit" style="font-size:12px;padding:6px 12px">Abbandona</button>');
+  document.getElementById('qz-quit').onclick=enigmiMenu;
+  [].slice.call(root.querySelectorAll('[data-i]')).forEach(function(b){b.onclick=function(){
+   var ok=+b.dataset.i===e.ok;if(ok)correct++;
+   screen(head('Enigmi · Livello '+(li+1)+' · domanda '+(idx+1)+' di 5')+'<p style="font-size:20px;font-weight:500;color:var(--color-text-'+(ok?'success':'danger')+');margin:0 0 6px">'+(ok?'Esatto!':'Sbagliato')+'</p>'+(ok?'':'<p style="font-size:14px;margin:0 0 6px">La risposta era: <span style="font-weight:500">'+e.o[e.ok]+'</span></p>')+'<p style="font-size:14px;line-height:1.6;max-width:430px;margin:0 auto 14px;text-align:left;color:var(--color-text-secondary)">'+e.why+'</p><button class="qz-btn" id="qz-next">'+(idx<4?'Prossima domanda':'Risultato del livello')+'</button>');
+   document.getElementById('qz-next').onclick=function(){idx++;if(idx<5){q()}else{end()}};
+  }});
+ }
+ function end(){
+  var passed=correct>=3,xp=correct*10+(correct===5?20:0);
+  var prev=store.egBest[li];
+  if(prev==null||correct>prev)store.egBest[li]=correct;
+  if(passed&&li+2>store.egU)store.egU=Math.min(EGN,li+2);
+  var x=addXp(xp);
+  var nu=checkAch(null);
+  var canNext=passed&&li+1<EGN;
+  screen(head('Enigmi · Livello '+(li+1)+' completato')+'<p style="font-size:42px;font-weight:500;margin:2px 0 4px">'+correct+'<span style="font-size:16px;color:var(--color-text-secondary)">/5</span></p><p style="font-size:15px;margin:0">'+(correct===5?'Perfetto, nessuna trappola ti ha fregato':passed?'Livello superato'+(li+1<EGN?': sbloccato il '+(li+2):'')+'!':'Servono almeno 3 risposte giuste: riprova')+'</p>'+xpBadge(x)+achHtml(nu)+'<div style="margin-top:16px">'+(canNext?'<button class="qz-btn" id="qz-nx">Livello '+(li+2)+'</button>':'')+'<button class="qz-btn" id="qz-re">Riprova</button><button class="qz-btn" id="qz-eg">Tutti i livelli</button><button class="qz-btn" id="qz-menu">Menu</button></div>');
+  if(canNext)document.getElementById('qz-nx').onclick=function(){egPlay(li+1)};
+  document.getElementById('qz-re').onclick=function(){egPlay(li)};
+  document.getElementById('qz-eg').onclick=enigmiMenu;
+  document.getElementById('qz-menu').onclick=menu;
+ }
+ q();
+}
+function explain(idx){
+ var t=TESTS[idx];
+ screen(head(tl())+'<i class="ti '+t.ic+'" aria-hidden="true" style="font-size:34px;color:var(--color-text-info)"></i><p style="font-size:22px;font-weight:500;margin:6px 0 10px">'+t.n+'</p><p style="font-size:14px;line-height:1.6;max-width:420px;margin:0 auto 16px;text-align:left;color:var(--color-text-secondary)">'+t.d+'</p><button class="qz-btn" id="qz-go" style="font-size:16px;padding:12px 32px">Via!</button>');
+ document.getElementById('qz-go').onclick=[reaction1,stroop1,memory1,soglia1,bias1][idx];
+}
+var rT,rState,rT0,rTimer;
+function reaction1(){rT=[];rNext()}
+function rNext(){
+ if(rT.length>=3){var avg=Math.round((rT[0]+rT[1]+rT[2])/3);S.rAvg=avg;S.r=clamp(Math.round((480-avg)/240*200),0,200);return nextStep()}
+ rState='wait';
+ screen(head(tl()+' · Riflessi · prova '+(rT.length+1)+' di 3')+'<div id="qz-tap" class="qz-big" style="background:var(--color-background-danger)"><span style="font-size:18px;font-weight:500;color:var(--color-text-danger)">Aspetta il verde…</span></div>');
+ var tap=document.getElementById('qz-tap');
+ rTimer=setTimeout(function(){rState='go';tap.style.background='var(--color-background-success)';tap.innerHTML='<span style="font-size:28px;font-weight:500;color:var(--color-text-success)">TOCCA ORA</span>';rT0=performance.now()},1200+rng()*2300);
+ tap.onpointerdown=function(){
+  if(rState==='wait'){clearTimeout(rTimer);rT.push(600);rState='done';tap.style.background='var(--color-background-warning)';tap.innerHTML='<span style="font-weight:500;color:var(--color-text-warning)">Falsa partenza! Penalità 600 ms</span>';setTimeout(rNext,900)}
+  else if(rState==='go'){var dt=Math.round(performance.now()-rT0);rT.push(dt);rState='done';tap.innerHTML='<span style="font-size:32px;font-weight:500;color:var(--color-text-success)">'+dt+' ms</span>';setTimeout(rNext,800)}
+ };
+}
+var CN=['ROSSO','BLU','VERDE','GIALLO'],CC=['#E24B4A','#378ADD','#639922','#EF9F27'];
+var stRounds,stI,stPts,stCorrect,stT0,stTimer,stDone;
+function stroop1(){stRounds=[];for(var i=0;i<10;i++){var w=ri(4),ink=w;if(rng()<.8)ink=(w+1+ri(3))%4;stRounds.push([w,ink])}stI=0;stPts=0;stCorrect=0;stRound()}
+function stRound(){
+ if(stI>=10){S.st=clamp(Math.round(stPts),0,200);S.stOk=stCorrect;return nextStep()}
+ var w=stRounds[stI][0],ink=stRounds[stI][1],time=Math.round(2500*TM());stDone=false;
+ screen(head(tl()+' · Attenzione · '+(stI+1)+' di 10')+'<p style="font-size:14px;margin:0;color:var(--color-text-secondary)">Tocca il colore dell’inchiostro, non la parola</p><p style="font-size:46px;font-weight:500;color:'+CC[ink]+';margin:1.2rem 0">'+CN[w]+'</p><div>'+CN.map(function(n,i){return '<button class="qz-btn" data-i="'+i+'">'+n+'</button>'}).join('')+'</div><div class="qz-bar"><div id="qz-tb" style="width:100%"></div></div>');
+ stT0=performance.now();
+ var tb=document.getElementById('qz-tb');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){tb.style.transition='width '+time+'ms linear';tb.style.width='0%'})});
+ stTimer=setTimeout(function(){ans(-1)},time);
+ [].slice.call(root.querySelectorAll('.qz-btn')).forEach(function(b){b.onclick=function(){ans(+b.dataset.i)}});
+ function ans(i){if(stDone)return;stDone=true;clearTimeout(stTimer);var t=(performance.now()-stT0)/TM();if(i===ink){stCorrect++;stPts+=20*clamp((2300-t)/1800,.25,1)}stI++;stRound()}
+}
+var meSeq,meIdx,meMode;
+function memory1(){meSeq=[ri(9),ri(9),ri(9)];S.meLen=0;mePlay()}
+function mePlay(){
+ meMode='watch';
+ screen(head(tl()+' · Memoria · sequenza di '+meSeq.length)+'<div class="qz-grid" style="grid-template-columns:repeat(3,72px)">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<div class="qz-cell" data-i="'+i+'" style="background:var(--color-background-primary)"></div>'}).join('')+'</div><p id="qz-mm" style="font-size:14px;color:var(--color-text-secondary)">Osserva la sequenza…</p>');
+ var cells=[].slice.call(root.querySelectorAll('.qz-cell'));
+ meSeq.forEach(function(c,k){
+  setTimeout(function(){cells[c].style.background='#7F77DD'},600*k+500);
+  setTimeout(function(){cells[c].style.background='var(--color-background-primary)'},600*k+950);
+ });
+ setTimeout(function(){
+  meMode='input';meIdx=0;document.getElementById('qz-mm').textContent='Tocca le caselle nello stesso ordine';
+  cells.forEach(function(cell,i){cell.onpointerdown=function(){
+   if(meMode!=='input')return;
+   if(i===meSeq[meIdx]){cell.style.background='#7F77DD';setTimeout(function(){cell.style.background='var(--color-background-primary)'},250);meIdx++;
+    if(meIdx>=meSeq.length){meMode='off';S.meLen=meSeq.length;
+     if(meSeq.length>=12){setTimeout(nextStep,600)}else{meSeq.push(ri(9));setTimeout(mePlay,750)}}}
+   else{meMode='off';cell.style.background='var(--color-background-danger)';document.getElementById('qz-mm').textContent='Sequenza sbagliata!';setTimeout(nextStep,900)}
+  }});
+ },600*meSeq.length+600);
+}
+var soLv,soLive,soTimer,soFlashes=['Falso allarme!','Di qua!','Il tempo vola!','Non distrarti!'];
+function soglia1(){soLv=0;soNext()}
+function soNext(){
+ if(soLv>=12)return soEnd();
+ var counts=[6,9,12,16,20,25,30,36,42,49,56,64],n=counts[soLv],cols=Math.ceil(Math.sqrt(n));
+ var hues=[265,170,15,210,95,330,40,200,280,120,0,30],hue=hues[soLv];
+ var delta=Math.max(4,15-soLv*1.1),target=ri(n),time=Math.round((3800-soLv*230)*TM());
+ var ch='';
+ for(var i=0;i<n;i++){var l=(i===target)?(52+delta):52;ch+='<div class="qz-cell" data-i="'+i+'" style="border:none;background:hsl('+hue+',55%,'+l.toFixed(1)+'%)"></div>'}
+ screen(head(tl()+' · Pressione · livello '+(soLv+1)+' di 12')+'<p style="font-size:14px;margin:0;color:var(--color-text-secondary)">Trova la casella di tonalità diversa</p><div class="qz-grid" style="grid-template-columns:repeat('+cols+',1fr);max-width:300px">'+ch+'</div><div class="qz-bar"><div id="qz-tb" style="width:100%"></div></div>');
+ soLive=true;
+ var tb=document.getElementById('qz-tb');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){tb.style.transition='width '+time+'ms linear';tb.style.width='0%'})});
+ soTimer=setTimeout(function(){if(!soLive)return;soLive=false;soEnd()},time);
+ var cells=[].slice.call(root.querySelectorAll('.qz-cell'));
+ cells.forEach(function(cell,i){cell.onpointerdown=function(){
+  if(!soLive)return;soLive=false;clearTimeout(soTimer);
+  if(i===target){soLv++;soNext()}else{cell.style.outline='3px solid #E24B4A';setTimeout(soEnd,450)}
+ }});
+ if(soLv>=2&&!store.settings.nodist){
+  setTimeout(function(){
+   if(!soLive)return;
+   var f=document.createElement('div');f.className='qz-flash';f.textContent=soFlashes[ri(4)];
+   f.style.top=(15+ri(50))+'%';f.style.left=(10+ri(45))+'%';
+   root.firstChild.appendChild(f);setTimeout(function(){f.remove()},550);
+   var d=cells[ri(n)];if(+d.dataset.i!==target)d.style.animation='qzpulse .5s ease 2';
+  },400+ri(Math.max(400,time-1300)));
+ }
+}
+function soEnd(){S.soLv=soLv;S.so=Math.round(soLv*200/12);nextStep()}
+function bias1(){
+ var b=BQ[mode==='train'?Math.floor(Math.random()*BQ.length):(dayNum+pi)%BQ.length];
+ screen(head(tl()+' · La trappola del giorno')+'<p style="font-size:16px;line-height:1.5;max-width:420px;margin:0 auto 14px;text-align:left">'+b.q+'</p><div style="display:flex;flex-direction:column;gap:8px;max-width:420px;margin:0 auto">'+b.o.map(function(o,i){return '<button class="qz-btn" data-i="'+i+'" style="margin:0">'+o+'</button>'}).join('')+'</div>');
+ [].slice.call(root.querySelectorAll('.qz-btn')).forEach(function(btn){btn.onclick=function(){
+  S.biOk=(+btn.dataset.i===b.ok);S.bi=S.biOk?200:50;
+  screen(head(tl()+' · '+b.name)+'<p style="font-size:20px;font-weight:500;color:var(--color-text-'+(S.biOk?'success':'danger')+');margin:0 0 10px">'+(S.biOk?'Trappola evitata!':'Sei caduto in trappola')+'</p><p style="font-size:14px;line-height:1.6;max-width:430px;margin:0 auto 16px;text-align:left;color:var(--color-text-secondary)">'+b.why+'</p><button class="qz-btn" id="qz-res">Avanti</button>');
+  document.getElementById('qz-res').onclick=nextStep;
+ }});
+}
+function playerDone(){
+ S.me=clamp((S.meLen-2)*20,0,200);
+ players[pi].res={r:S.r,st:S.st,me:S.me,so:S.so,bi:S.bi,rAvg:S.rAvg,stOk:S.stOk,meLen:S.meLen,soLv:S.soLv,biOk:S.biOk};
+ players[pi].total=S.r+S.st+S.me+S.so+S.bi;
+ if(mode==='duo'&&pi===0){handoff()}else if(mode==='duo'){duoResults()}else{soloResults()}
+}
+function handoff(){
+ screen(head('Cambio giocatore')+'<p style="font-size:18px;font-weight:500;margin:0 0 10px">'+esc(players[0].name)+' ha chiuso a '+players[0].total+'/1000</p><p style="font-size:15px;margin:0 0 16px;color:var(--color-text-secondary)">Passa il telefono a <span style="font-weight:500;color:var(--color-text-primary)">'+esc(players[1].name)+'</span>. Avrà prove diverse, così niente copiature.</p><button class="qz-btn" id="qz-next" style="font-size:16px;padding:12px 28px">Sono pronto, via</button>');
+ document.getElementById('qz-next').onclick=function(){pi=1;seedFor(1,replayRandom);resetS();runSeq([0,1,2,3,4],playerDone)};
+}
+function rowsHtml(res){
+ var rows=[['Riflessi',res.r,res.rAvg+' ms di media'],['Attenzione',res.st,res.stOk+'/10 corrette'],['Memoria',res.me,res.meLen?('sequenza di '+res.meLen):'nessuna completata'],['Pressione',res.so,'livello '+res.soLv+' di 12'],['Trappola',res.bi,res.biOk?'evitata':'ci sei cascato']];
+ return rows.map(function(r){return '<div class="qz-row"><span style="font-weight:500;min-width:92px">'+r[0]+'</span><span style="color:var(--color-text-secondary);flex:1;font-size:13px">'+r[2]+'</span><span style="min-width:62px;text-align:right">'+r[1]+'/200</span></div><div style="height:5px;border-radius:3px;background:var(--color-border-tertiary)"><div style="height:100%;width:'+Math.round(r[1]/2)+'%;background:#7F77DD;border-radius:3px"></div></div>'}).join('');
+}
+function soloResults(){
+ var total=players[0].total,res=players[0].res;
+ var isBest=!replayRandom&&(!store.best||total>store.best);
+ if(isBest){store.best=total}
+ store.games++;store.last={d:dayKey,t:total};
+ if(!replayRandom){
+  if(store.lastDay!==dayNum){store.streak=(store.lastDay===dayNum-1)?store.streak+1:1;store.lastDay=dayNum}
+  if(res.biOk)store.trapsOk++;
+ }
+ var x=addXp(Math.max(5,Math.round(total/10)));
+ var nu=checkAch({total:total,res:res});
+ var verdict=total>=900?'Prestazione eccezionale':total>=750?'Cervello in gran forma':total>=550?'Solida prestazione, con margine':total>=350?'Giornata fiacca: troppo poco caffè?':'Modalità risparmio energetico: riprova';
+ screen('<p style="font-size:13px;color:var(--color-text-secondary);margin:0">Risultato del '+dayKey+(store.streak>1&&!replayRandom?' · streak '+store.streak+' giorni':'')+'</p><p style="font-size:42px;font-weight:500;margin:2px 0 6px">'+total+'<span style="font-size:16px;color:var(--color-text-secondary)">/1000</span></p>'+(isBest?'<span class="qz-pill">Nuovo record personale</span>':'<p style="font-size:13px;color:var(--color-text-secondary);margin:0">Record: '+(store.best||total)+'</p>')+'<p style="font-size:15px;margin:10px 0 4px">'+verdict+'</p>'+xpBadge(x)+achHtml(nu)+'<div style="max-width:400px;margin:12px auto 0;text-align:left">'+rowsHtml(res)+'</div><div style="margin-top:18px"><button class="qz-btn" id="qz-share"><i class="ti ti-copy" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Condividi</button><button class="qz-btn" id="qz-again"><i class="ti ti-refresh" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Rigioca</button><button class="qz-btn" id="qz-menu"><i class="ti ti-home" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Menu</button></div><div id="qz-sh"></div>');
+ document.getElementById('qz-share').onclick=function(){
+  function bar(v){var f=Math.round(v/40),s='';for(var i=0;i<5;i++)s+=(i<f?'█':'░');return s}
+  shareTxt('🧠 Quoziente · '+dayKey+' · liv. '+lvlInfo().l+(store.streak>1?' · 🔥'+store.streak:'')+'\n⚡ Riflessi '+bar(res.r)+' '+res.r+'\n🎨 Attenzione '+bar(res.st)+' '+res.st+'\n🧩 Memoria '+bar(res.me)+' '+res.me+'\n🔥 Pressione '+bar(res.so)+' '+res.so+'\n🪤 Trappola '+(res.biOk?'evitata ✓':'KO ✗')+'\nTotale '+total+'/1000 — prova a battermi');
+ };
+ document.getElementById('qz-again').onclick=function(){replayRandom=true;mode='solo';pi=0;players=[{name:store.settings.p1}];seedFor(0,true);resetS();runSeq([0,1,2,3,4],playerDone)};
+ document.getElementById('qz-menu').onclick=menu;
+}
+function duoResults(){
+ var a=players[0],b=players[1];
+ var win=a.total===b.total?null:(a.total>b.total?a:b);
+ var x=addXp(25);
+ var nu=checkAch({duo:true});
+ var keys=[['Riflessi','r'],['Attenzione','st'],['Memoria','me'],['Pressione','so'],['Trappola','bi']];
+ var cmp=keys.map(function(k){
+  var av=a.res[k[1]],bv=b.res[k[1]];
+  return '<div class="qz-row"><span style="min-width:70px;text-align:right;font-weight:'+(av>=bv?'500':'400')+';color:'+(av>=bv?'var(--color-text-primary)':'var(--color-text-secondary)')+'">'+av+'</span><span style="flex:1;text-align:center;font-size:13px;color:var(--color-text-secondary)">'+k[0]+'</span><span style="min-width:70px;text-align:left;font-weight:'+(bv>=av?'500':'400')+';color:'+(bv>=av?'var(--color-text-primary)':'var(--color-text-secondary)')+'">'+bv+'</span></div>'}).join('');
+ screen('<p style="font-size:13px;color:var(--color-text-secondary);margin:0">Duello del '+dayKey+'</p><div style="display:flex;justify-content:center;align-items:center;gap:20px;margin:10px 0 6px"><div><p style="font-size:13px;color:var(--color-text-secondary);margin:0">'+esc(a.name)+'</p><p style="font-size:34px;font-weight:500;margin:0">'+a.total+'</p></div><p style="font-size:13px;color:var(--color-text-secondary);margin:0">vs</p><div><p style="font-size:13px;color:var(--color-text-secondary);margin:0">'+esc(b.name)+'</p><p style="font-size:34px;font-weight:500;margin:0">'+b.total+'</p></div></div>'+(win?'<span class="qz-pill">Vince '+esc(win.name)+'</span>':'<span class="qz-pill">Pareggio!</span>')+xpBadge(x)+achHtml(nu)+'<div style="max-width:380px;margin:12px auto 0;text-align:left">'+cmp+'</div><div style="margin-top:18px"><button class="qz-btn" id="qz-share"><i class="ti ti-copy" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Condividi</button><button class="qz-btn" id="qz-again"><i class="ti ti-refresh" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Rivincita</button><button class="qz-btn" id="qz-menu"><i class="ti ti-home" aria-hidden="true" style="font-size:16px;vertical-align:-2px"></i> Menu</button></div><div id="qz-sh"></div>');
+ document.getElementById('qz-share').onclick=function(){shareTxt('🧠 Quoziente · duello · '+dayKey+'\n'+a.name+' '+a.total+' — '+b.name+' '+b.total+'\n'+(win?('🏆 Vince '+win.name+'!'):'Pareggio!'))};
+ document.getElementById('qz-again').onclick=function(){replayRandom=true;mode='duo';pi=0;players=[{name:a.name},{name:b.name}];seedFor(0,true);resetS();runSeq([0,1,2,3,4],playerDone)};
+ document.getElementById('qz-menu').onclick=menu;
+}
+function shareTxt(txt){
+ function done(ok){var el=document.getElementById('qz-sh');el.innerHTML=ok?'<p style="font-size:13px;color:var(--color-text-success);margin-top:10px">Copiato! Incollalo su WhatsApp</p>':'<textarea readonly style="width:100%;height:130px;font-size:13px;margin-top:10px">'+txt+'</textarea><p style="font-size:12px;color:var(--color-text-secondary)">Copia il testo qui sopra</p>'}
+ if(navigator.share){navigator.share({text:txt}).catch(function(){});done(true);return}
+ try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+}
+menu();
+})();
+</script>
+</body>
+</html>
